@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primetrade | Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Auth Section -->
+        <div id="auth-section">
+            <h2 id="form-title">Login to Primetrade</h2>
+            <div class="form-group">
+                <input type="text" id="name" placeholder="Full Name (for Register only)" style="display: none;">
+                <input type="email" id="email" placeholder="Email Address">
+                <input type="password" id="password" placeholder="Password">
+                <button id="auth-btn" onclick="handleAuth()">Login</button>
+            </div>
+            <p id="toggle-text">Don't have an account? <span onclick="toggleForm()">Register</span></p>
+        </div>
+
+        <!-- Dashboard Section (Hidden by default) -->
+        <div id="dashboard-section" style="display: none;">
+            <div class="header">
+                <h2>Welcome, <span id="user-name"></span></h2>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+
+            <div class="task-form">
+                <h3>Add New Task</h3>
+                <input type="text" id="task-title" placeholder="Task Title">
+                <textarea id="task-desc" placeholder="Task Description"></textarea>
+                <button onclick="createTask()">Add Task</button>
+            </div>
+
+            <div id="task-list">
+                <h3>Your Tasks</h3>
+                <div id="tasks-container"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
